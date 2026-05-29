@@ -71,7 +71,7 @@ with GitHubClient(token="ghp_...") as gh:
     print(f"{finding.title}: {finding.compliance_status.value}")
 ```
 
-Full list of 16 helpers: see [`evidentia_collectors.github.osps`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/4-reference/api/evidentia-collectors.md) (api reference).
+Full list of 16 helpers: see [`evidentia_collectors.github.osps`](API-Evidentia-Collectors) (api reference).
 
 ## OSCAL upstream contribution
 
@@ -84,4 +84,4 @@ The OSPS Baseline OSCAL conversion was proposed for inclusion in the canonical `
 - Workflow-permissions audit promoted to blocking CI gate with `JUSTIFIED` annotation support.
 - New SHA-pinning check on `verify-osps-conformance.yml` itself (closes the v0.10.6 Step 7.D Scorecard alert #123).
 
-See [`docs/wiki/6-project/roadmap.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/6-project/roadmap.md) for the full v0.10.7 backlog.
+See [`docs/wiki/6-project/roadmap.md`](Roadmap) for the full v0.10.7 backlog.

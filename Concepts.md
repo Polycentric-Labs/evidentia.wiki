@@ -6,17 +6,17 @@ Explanation + the "why" behind Evidentia's design. Read these if you're extendin
 
 - **[Architecture](Architecture)** — 9-package workspace overview + data flow + extension points + design invariants. The foundational page for everything else.
 
-- **[Data model](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/3-concepts/data-model.md)** — `SecurityFinding`, `ControlGap`, `CollectionContext`, `ComplianceStatus` enum, OCSF mapping; the frozen-surface contract.
+- **[Data model](Data-Model)** — `SecurityFinding`, `ControlGap`, `CollectionContext`, `ComplianceStatus` enum, OCSF mapping; the frozen-surface contract.
 
-- **[Catalog engine](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/3-concepts/catalog-engine.md)** — how catalog YAMLs are loaded, validated, indexed; the `_load_catalog_data` ext-dispatch pattern; manifest regeneration.
+- **[Catalog engine](Catalog-Engine)** — how catalog YAMLs are loaded, validated, indexed; the `_load_catalog_data` ext-dispatch pattern; manifest regeneration.
 
-- **[Crosswalk engine](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/3-concepts/crosswalk-engine.md)** — how crosswalks are loaded; the `CrosswalkDefinition` schema (including v0.10.6 `provenance`/`verification`/`verification_note` additive fields); OSCAL mapping back-matter.
+- **[Crosswalk engine](Crosswalk-Engine)** — how crosswalks are loaded; the `CrosswalkDefinition` schema (including v0.10.6 `provenance`/`verification`/`verification_note` additive fields); OSCAL mapping back-matter.
 
-- **[Evidence integrity](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/3-concepts/evidence-integrity.md)** — CIMD envelope structure; signing keys; verification chain; WORM backend interface.
+- **[Evidence integrity](Evidence-Integrity)** — CIMD envelope structure; signing keys; verification chain; WORM backend interface.
 
-- **[Frozen surfaces and stability](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/3-concepts/frozen-surfaces-and-stability.md)** — public-API contract; append-only MCP tool surface; semantic-versioning policy.
+- **[Frozen surfaces and stability](Frozen-Surfaces-And-Stability)** — public-API contract; append-only MCP tool surface; semantic-versioning policy.
 
-- **[RBAC and multi-tenancy](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/3-concepts/rbac-and-multi-tenancy.md)** — multi-tenant primitives from v0.9.7 (data + decision layer); v0.11+ CLI/REST wiring direction.
+- **[RBAC and multi-tenancy](RBAC-And-Multi-Tenancy)** — multi-tenant primitives from v0.9.7 (data + decision layer); v0.11+ CLI/REST wiring direction.
 
 ## Recommended reading order
 
@@ -24,4 +24,4 @@ Explanation + the "why" behind Evidentia's design. Read these if you're extendin
 
 After this section, jump to [Reference](Reference) for symbol-level detail or [Compliance](Compliance) for framework-specific material.
 
-> **Stub status:** as of v0.10.7, `architecture.md` is the only detailed concept page; others are stubs to be filled in over upcoming cycles.
+All seven concept pages above are live.

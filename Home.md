@@ -14,9 +14,9 @@
 ## How to navigate
 
 - **First-time user**: start at [Getting Started](Getting-Started) → [Quickstart](Quickstart).
-- **Operator running Evidentia in CI**: jump to [Guides → CI integration](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/2-guides/ci-integration.md) + [Guides → Emit SARIF](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/2-guides/emit-sarif.md).
-- **Compliance engineer adding a framework**: jump to [Compliance → Contributing a catalog](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/5-compliance/contributing-a-catalog.md) + [Concepts → Catalog engine](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/3-concepts/catalog-engine.md).
-- **Auditor verifying release artifacts**: jump to [Project → Verification](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/6-project/verification.md) + [Project → Security](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/wiki/6-project/security.md).
+- **Operator running Evidentia in CI**: jump to [Guides → CI integration](Ci-Integration) + [Guides → Emit SARIF](Emit-SARIF).
+- **Compliance engineer adding a framework**: jump to [Compliance → Contributing a catalog](Contributing-A-Catalog) + [Concepts → Catalog engine](Catalog-Engine).
+- **Auditor verifying release artifacts**: jump to [Project → Verification](Verification) + [Project → Security](Security).
 - **Looking up a CLI flag or MCP tool signature**: jump to [Reference](Reference).
 
 ## Source + contributions
