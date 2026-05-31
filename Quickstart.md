@@ -17,7 +17,7 @@ Verify:
 
 ```bash
 evidentia version
-# → Evidentia v0.10.6 / Python 3.12.x
+# → Evidentia v0.10.7 / Python 3.12.x
 ```
 
 ## Step 2 — Pick a framework (10 seconds)
@@ -26,7 +26,7 @@ evidentia version
 evidentia catalog list --tier=A
 ```
 
-You'll see ~30 Tier-A (production-grade, verbatim-licensed) frameworks. For this quickstart, we'll use NIST 800-53 Rev 5 Low baseline (~149 controls — small enough to inspect by hand).
+You'll see ~48 Tier-A (production-grade, verbatim-licensed) frameworks. For this quickstart, we'll use NIST 800-53 Rev 5 Low baseline (~149 controls — small enough to inspect by hand).
 
 ## Step 3 — Scaffold an inventory and run gap analysis (60 seconds)
 
@@ -99,14 +99,14 @@ The wheel you installed has a PEP 740 attestation:
 pip install pypi-attestations
 pypi-attestations verify pypi \
   --repository https://github.com/Polycentric-Labs/evidentia \
-  "pypi:evidentia-0.10.6-py3-none-any.whl"
-# → OK: evidentia-0.10.6-py3-none-any.whl
+  "pypi:evidentia-0.10.7-py3-none-any.whl"
+# → OK: evidentia-0.10.7-py3-none-any.whl
 ```
 
 The container image is cosign-signed (if you used the Docker install path):
 
 ```bash
-cosign verify ghcr.io/polycentric-labs/evidentia:v0.10.6 \
+cosign verify ghcr.io/polycentric-labs/evidentia:v0.10.7 \
   --certificate-identity-regexp 'https://github\.com/Polycentric-Labs/evidentia/\.github/workflows/release\.yml@refs/tags/v.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 # → "The cosign claims were validated"

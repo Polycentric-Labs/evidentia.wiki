@@ -8,16 +8,23 @@
   - [Quickstart](Quickstart)
 
 - **[Guides](Guides)**
+  - [AI Governance](AI-Governance)
   - [Air Gapped Install](Air-Gapped-Install)
   - [Ci Integration](Ci-Integration)
   - [CONMON Deployment](CONMON-Deployment)
   - [Emit Cyclonedx VEX](Emit-Cyclonedx-VEX)
   - [Emit OCSF Detection](Emit-OCSF-Detection)
   - [Emit SARIF](Emit-SARIF)
+  - [Generate And Quantify Risk](Generate-And-Quantify-Risk)
+  - [Governance Metrics And Workflows](Governance-Metrics-And-Workflows)
   - [Ingest OCSF](Ingest-OCSF)
+  - [Manage Model Risk](Manage-Model-Risk)
   - [Manage POAM](Manage-POAM)
+  - [Manage Third Party Risk](Manage-Third-Party-Risk)
+  - [MCP Client Setup](MCP-Client-Setup)
   - [OSPS Self Assessment](OSPS-Self-Assessment)
   - [Run Gap Analysis](Run-Gap-Analysis)
+  - [Serve The Web Ui](Serve-The-Web-Ui)
   - [Sign And Verify Evidence](Sign-And-Verify-Evidence)
 
 - **[Concepts](Concepts)**
@@ -34,6 +41,7 @@
   - [CLI](CLI)
   - [Configuration](Configuration)
   - [Crosswalks](Crosswalks)
+  - [Inventory And System Context](Inventory-And-System-Context)
   - [MCP Tools](MCP-Tools)
 
 - **[Compliance](Compliance)**

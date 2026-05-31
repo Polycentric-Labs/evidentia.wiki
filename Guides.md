@@ -16,6 +16,16 @@ Task-oriented how-tos. Each page solves a specific operational need.
 
 - **[Manage POA&M](Manage-POAM)** — POA&M data model + 5-state lifecycle; CLI verbs; OSCAL POA&M emit; integration patterns (Jira, ServiceNow, etc.).
 
+- **[Generate and quantify risk](Generate-And-Quantify-Risk)** — qualitative NIST SP 800-30 risk statements (LLM-backed) + deterministic FAIR / Monte-Carlo quantification (`risk generate` / `risk quantify`).
+
+- **[Manage third-party risk](Manage-Third-Party-Risk)** — vendor inventory, concentration-risk reporting, and CAIQ / SIG due-diligence questionnaires (`tprm`).
+
+- **[Manage model risk](Manage-Model-Risk)** — SR 11-7 / OCC 2026-13a model inventory, model documentation, and validation reports (`model-risk`).
+
+- **[Governance metrics and workflows](Governance-Metrics-And-Workflows)** — KRI / KPI / KGI metrics, Effective Challenge, Three-Lines reporting, and process-as-code workflows (`governance`).
+
+- **[AI governance](AI-Governance)** — EU AI Act risk-tier classification + NIST AI RMF system inventory, FIPS-199 + OMB impact leveling (`ai-gov`).
+
 - **[CONMON deployment](CONMON-Deployment)** — CONMON cadence library + CLI; 7 bundled federal cadences; daemon vs read-only deployment patterns.
 
 - **[Sign and verify evidence](Sign-And-Verify-Evidence)** — signing + verifying evidence and MCP tool output (`SignedToolOutput` Sigstore keyless) and OSCAL documents (GPG detached); the verification recipe; the append-only / WORM evidence store. (CIMD is the separate OAuth client-scope mechanism, not a signing primitive.)
@@ -26,8 +36,12 @@ Task-oriented how-tos. Each page solves a specific operational need.
 
 - **[OSPS self-assessment](OSPS-Self-Assessment)** — walk through [`OSPS-CONFORMANCE.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/OSPS-CONFORMANCE.md) + the `verify-osps-conformance.yml` CI gate; how to fork the pattern for your own project.
 
+- **[MCP client setup](MCP-Client-Setup)** — run the Evidentia MCP server and wire its 13 tools into Claude Desktop / Claude Code / Cursor (`mcp`).
+
+- **[Serve the web UI](Serve-The-Web-Ui)** — launch the local browser UI for gap analysis + the 8-format gap-export control (`evidentia serve`).
+
 ## How to use this section
 
 Jump directly to the page that solves your problem. Each guide is self-contained; cross-references to [Concepts](Concepts) point at the "why" if you need depth.
 
-All eleven guide pages above are live. New guides land here as new operational surfaces ship; see the [ROADMAP](Roadmap) for the forward cadence.
+All eighteen guide pages above are live. New guides land here as new operational surfaces ship; see the [ROADMAP](Roadmap) for the forward cadence.
