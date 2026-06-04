@@ -15,6 +15,7 @@
   - [Emit Cyclonedx VEX](Emit-Cyclonedx-VEX)
   - [Emit OCSF Detection](Emit-OCSF-Detection)
   - [Emit SARIF](Emit-SARIF)
+  - [Explain Controls](Explain-Controls)
   - [Generate And Quantify Risk](Generate-And-Quantify-Risk)
   - [Governance Metrics And Workflows](Governance-Metrics-And-Workflows)
   - [Ingest OCSF](Ingest-OCSF)

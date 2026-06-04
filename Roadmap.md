@@ -3,7 +3,7 @@
 
 # Evidentia roadmap
 
-**Last updated: v0.10.7 (May 2026).**
+**Last updated: v0.10.8 (May 2026).**
 
 This roadmap synthesizes community feedback with the architecture plan
 at the project root. Versions v0.3.0 through v0.7.16 + v0.8.0-v0.8.7
@@ -59,6 +59,34 @@ self-test and demo/pitch recording precede the walk-throughs and
 multi-reviewer peer review, which complete before v1.0.0. See
 [`v1.0-transition.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/v1.0-transition.md) for the v1.0
 narrative and acceptance gates.
+
+## Demo & showcase strategy (decided 2026-06-02)
+
+How Evidentia is shown to evaluators, decided after a structured multi-model +
+primary-source review of how comparable open-source GRC / security tools handle demos.
+
+**Principle:** Evidentia is a stateful, credentialed compliance platform, not a stateless
+widget. Its differentiators (OSCAL emit + verify, Sigstore signing, the collector suite,
+the MCP server) live in the CLI / library, which is also air-gap-native. So the showcase
+leads with the CLI.
+
+- **CLI-first assets (now):** a tight README quickstart (`pip install` -> `init` ->
+  `gap analyze` -> OSCAL emit, with the bundled sample inventory), an asciinema cast, and a
+  short walkthrough video. Air-gap-consistent; shows real output and the real differentiators.
+- **Clickable demo (planned):** an in-browser terminal (Killercoda / Instruqt-style) running
+  the *real* `evidentia` CLI in an ephemeral sandbox. The user drives the actual tool;
+  Evidentia hosts no state. Best fit for a CLI / library-shaped tool.
+- **Local writable GUI demo (deferred until CLI<->GUI parity):** a one-command
+  `docker compose -f docker-compose.demo.yml up` with a seeded store + mock collectors.
+  Deferred until the web console reaches CLI parity (it currently surfaces a subset of the
+  CLI); requires a store-seeder.
+- **Not planned:** a public, hosted, *stateful* backend demo. A credentialed GRC backend
+  exposed publicly is a real security surface (SSRF / secret exfiltration / prompt-injection
+  via collected evidence — the class the `--block-private-ips` hardening addresses). A durable
+  hosted experience is reserved for a future managed / commercial edition.
+
+Validated via a structured research pass (multi-model fleet + a primary-source survey of
+comparable tools + a 3-way adversarial validation).
 
 ## v0.3.0 — Compliance-as-code — SHIPPED
 
@@ -1745,10 +1773,62 @@ ships 8 PyPI packages unchanged from v0.10.6 (no new packages this
 cycle). 3666 tests pass / 14 skipped / 3680 collected across 281
 source files (was 279 v0.10.6); mypy strict 0/0; ruff clean.
 
-### v0.10.8 — Deferred-backlog close-out — PLANNED
+### v0.10.8 — Release-automation hardening + CLI↔GUI parity + GUI build-out (start) — PLANNED
 
-Carried out of the v0.10.7 cycle (narrow, ~3-5 days). Per
-`docs/v0.10.7-plan.md` §6:
+Full plan: [`docs/v0.10.8-plan.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/v0.10.8-plan.md). Theme:
+institutionalize the v0.10.7 quality discipline into the *automatic*
+release mechanism, start enforcing CLI↔GUI feature parity, and begin
+closing the GUI gap (the GUI currently reaches ~30% of the CLI). From a
+post-v0.10.7 safeguards sweep (2026-05-31).
+
+**Approved scope (Allen 2026-05-31):**
+
+- **Release-hardening automation** — a tag-time gate job in
+  `release.yml` (pytest / mypy / ruff / version-consistency /
+  docs-health / osv) that blocks the irreversible PyPI publish on a red
+  or stale tree; a CI mirror of the version/doc-staleness guards
+  (currently pre-push-only); auto-regenerate the README on CHANGELOG
+  change; a real CI secret-scan.
+- **Commit-signature enforcement** — a GitHub required-signatures
+  ruleset on `main` with `enforce_admins=true` (server-side, closing
+  the F-V107-1 admin-bypass), with the v0.10.7 local pre-push check as
+  defense-in-depth.
+- **CLI↔GUI parity mechanism** — a `cli-gui-parity.yaml` manifest + a
+  `scripts/check_parity.py` CI gate (completeness + GUI-existence +
+  debt-ratchet so new CLI work must ship its GUI surface). The current
+  OpenAPI drift-gate keeps *types* in sync but enforces no *feature*
+  parity.
+- **GUI build-out (start)** — phased, API-exists-add-screen first
+  (collect / tprm / poam / conmon / model-risk / integrations / ai-gov
+  / explain), then build API+screen for governance / retention /
+  evidence / oscal / eval. **This cycle lands 4 Tier-B screens** —
+  POA&M / TPRM / ConMon / Explain (scope resolved 2026-06-02); the rest
+  follow across v0.10.9+, driven down by the parity debt-ratchet.
+- **Operator-walkthrough wiki media** — screenshots and/or video
+  captured live during the self-led operator walkthrough.
+- **README hero refresh** — centered OG title card + centered buttons.
+- **DONE this cycle:** the Framework-detail `.border-dest` fix
+  (validated 3×).
+
+**Resolved via brainstorming (2026-06-02):** GUI scope = moderate (the
+4 Tier-B screens above); the wiki is populated per-screen as built
+(Phase E1 screenshots pulled into each screen's definition-of-done;
+the operator-walkthrough video stays a live capture); execution runs
+as 3 waves — (1) release-hardening + parity mechanism, (2) the 4 GUI
+screens, (3) automation + polish — with a review checkpoint after each
+wave and a consolidated `/pre-release-review` + `/security-review` +
+`/code-review` gate before the (held) single push + tag.
+
+**Phase G — automatic-upkeep (resolved 2026-06-02):** ADOPT this cycle
+— stale-branch-flagging workflow, Dependabot auto-merge (patch/minor,
+post-gate; needs the repo "Allow auto-merge" setting), quarterly
+safeguards re-sweep. DEFER to the automatic-upkeep backlog —
+doc/pointer-rot cadence, session → memory capture, a consolidate-memory
+pass (requires explicit approval; the private MEMORY.md index is over
+its size limit), and research-resync cadence.
+
+**Carry-over deferred backlog** (from the v0.10.7 cycle, per
+`docs/v0.10.7-plan.md` §6):
 
 - **CIMD-terminology scrub across the 4 active non-wiki docs** —
   correct the "Cryptographic CIMD signatures" / "CIMD signing"
@@ -1842,6 +1922,23 @@ detailed integration plan" §v0.11. Substantive minor (~6-8 weeks):
   Regulatory Assurance" — 6-8pp, cites Marino & Lane (arXiv:2601.04474)
   blueprint, establishes priority before another impl beats Evidentia
   to the generalist-GRC-OSCAL niche.
+- **SARIF-ingestion collector** (`evidentia collect sarif`) — the
+  consume-side counterpart to the v0.10.0 SARIF *emit*, and the
+  [`integration-survey.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/integration-survey.md) §3 #5 candidate. One
+  adapter ingests any SARIF 2.1.0 emitter (Trivy / Checkov / Semgrep /
+  CodeQL, and the Clear Capabilities `agentic-security` scanner — see
+  [`integration-survey.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/integration-survey.md) §9) into
+  `SecurityFinding`s: maps SARIF `level` → `Severity`, preserves
+  `codeFlows` taint traces + KEV/EPSS `properties` as provenance, and
+  reuses the v0.10.1 OCSF collector's HTTPS/SSRF guard
+  (`--block-private-ips`). Mirrors the `evidentia_collectors.ocsf`
+  module; data-layer interop only (no third-party code dependency — see
+  the [`integration-survey.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/integration-survey.md) §9 licensing
+  note). Design spec:
+  [`sarif-ingestion-collector-design.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/sarif-ingestion-collector-design.md)
+  (control-agnostic default + attestation-gated candidate mappings from
+  SARIF-native taxa / operator map / derived; reuses `ControlMapping` +
+  `OLIRRelationship`).
 - **Refresh `docs/integration-survey.md` competitive section**
   post-operator-deep-dive (incorporate AWS OSCAL MCP / Vanta MCP /
   ComplianceCow MCP / Snyk AI Trust Platform shifts).
