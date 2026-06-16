@@ -208,6 +208,7 @@ Collect compliance evidence from a BitSight portfolio (read-only).
 | `--base-url` | BitSight API base URL. |
 | `--max-companies` | Hard cap on portfolio enumeration. Default 2000 — covers typical portfolios. |
 | `--rating-threshold` | BitSight rating below which to emit a low-rating finding. Default 700 (BitSight's 'Basic' boundary between B and C grades). Range 250-900. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect convert`
@@ -227,6 +228,7 @@ Collect compliance evidence from a Databricks workspace (read-only).
 | Flag / argument | Description |
 | --- | --- |
 | `--workspace-url, -w` | Databricks workspace URL. Example: https://my-workspace.cloud.databricks.com. Auth is delegated to the Databricks SDK's unified-auth resolver — set DATABRICKS_TOKEN env var (PAT) OR configure Azure AD / AWS IAM / OAuth M2M / .databrickscfg. The collector NEVER accepts a token via CLI flag per the secret-handling protocol. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect drata`
@@ -238,6 +240,7 @@ Collect compliance evidence from a Drata workspace (read-only).
 | `--token-env` | Name of the env var holding the Drata API token. The CLI reads from this env var rather than accepting the token as a flag (per secret-handling protocol). Defaults to DRATA_API_TOKEN. |
 | `--base-url` | Drata Public API base URL. Override for staging / dev tenants. |
 | `--max-vendors` | Hard cap on vendor enumeration. Default 2000 — covers typical orgs without unbounded pagination. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect github`
@@ -248,6 +251,8 @@ Collect evidence from a GitHub repository.
 | --- | --- |
 | `--repo, -r` | GitHub repository in 'owner/repo' format. |
 | `--token` | GitHub personal access token. Defaults to $GITHUB_TOKEN. Required for private repos and higher rate limits. |
+| `--base-url` | GitHub API base URL. Default https://api.github.com. Override for GitHub Enterprise. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect ocsf`
@@ -271,6 +276,7 @@ Collect evidence from an Okta org (read-only).
 | `--org-url, -u` | Okta org URL (e.g., https://your-org.okta.com). |
 | `--inactive-threshold-days` | Days since last login that mark an ACTIVE user as inactive. Default: 90 (per AC-2(3)). |
 | `--max-users` | Hard cap on user enumeration. Default: 10000. Increase only if your org is genuinely larger. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect securityscorecard`
@@ -284,6 +290,7 @@ Collect compliance evidence from a SecurityScorecard portfolio (read-only).
 | `--base-url` | SecurityScorecard API base URL. |
 | `--max-companies` | Hard cap on portfolio enumeration. Default 2000 — covers typical portfolios. |
 | `--score-threshold` | SSC score below which to emit a low-score finding. Default 70 (boundary between C and D grades). Range 0-100. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect snowflake`
@@ -299,6 +306,7 @@ Collect compliance evidence from a Snowflake account (read-only).
 | `--warehouse, -w` | Optional warehouse name. Audit principals SHOULD use a dedicated low-cost warehouse (e.g. EVIDENTIA_AUDIT_WH XS auto-suspend 60s). |
 | `--role, -r` | Optional role name. Defaults to the user's default role. |
 | `--login-history-window-days` | How many days back to scan in LOGIN_HISTORY. Defaults to 90 (industry-standard window). |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect sql`
@@ -310,6 +318,7 @@ Collect compliance evidence from a SQL database (read-only).
 | `--adapter, -a` | SQL adapter: postgres, mysql, sqlite, mssql, oracle. |
 | `--connection-uri, -u` | Database connection URI WITHOUT embedded password. Example: postgres://reader@db.example.com/app?sslmode=require. Pass the password via the --password-env env var. |
 | `--password-env` | Environment variable containing the DB password. Default: EVIDENTIA_POSTGRES_PASSWORD. The collector refuses to read the password from a CLI flag per the secret-handling protocol. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ### `evidentia collect vanta`
@@ -321,6 +330,7 @@ Collect compliance evidence from a Vanta TPRM workspace (read-only).
 | `--token-env` | Name of the env var holding the Vanta API token. The CLI reads from this env var rather than accepting the token as a flag (per secret-handling protocol). Defaults to VANTA_API_TOKEN. The token can be either a Personal Access Token (developer / scripting use) or a pre-acquired OAuth 2.0 access token; both pass Authorization: Bearer <token>. |
 | `--base-url` | Vanta Public API base URL. Override for staging / dev tenants. |
 | `--max-vendors` | Hard cap on vendor enumeration. Default 2000 — covers typical orgs without unbounded pagination. |
+| `--block-private-ips, --allow-private-ips` | Reject hosts that resolve to RFC1918 / link-local / loopback / multicast / reserved ranges before opening the connection. Default True — closes the SSRF surface that could otherwise expose AWS / GCP / Azure instance-metadata endpoints (169.254.169.254) or internal services. Use --allow-private-ips to override for trusted internal endpoints. |
 | `--output, -o` | Where to write the findings JSON. Default: stdout. |
 
 ## `evidentia conmon`
