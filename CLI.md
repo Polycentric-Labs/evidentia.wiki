@@ -1360,6 +1360,22 @@ Show a single vendor's full details.
 | `VENDOR_ID` | — |
 | `--json` | Emit raw JSON instead of human-readable view. |
 
+## `evidentia traceability`
+
+Control↔Threat Traceability Matrix — emit a signed OSCAL profile mapping controls to the threats they mitigate (v0.10.11).
+
+### `evidentia traceability emit`
+
+Emit the Control↔Threat Traceability Matrix as a signable OSCAL profile.
+
+| Flag / argument | Description |
+| --- | --- |
+| `--input, -i` | Traceability matrix input (JSON or YAML): title, catalog_href, framework_id, crosswalk_source, mappings[]. |
+| `--output, -o` | Where to write the emitted OSCAL profile JSON. |
+| `--sign-with-gpg` | GPG key id/fingerprint to detached-sign the emitted profile (writes <output>.asc). The air-gap signing path. |
+| `--sign-with-sigstore` | Sigstore keyless-sign the emitted profile (writes <output>.sigstore.json). Requires network + an OIDC credential. |
+| `--sigstore-identity-token` | Explicit OIDC token for Sigstore signing (else auto-detected). |
+
 ## `evidentia version`
 
 Show Evidentia version and Python environment information.
