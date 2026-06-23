@@ -3,14 +3,13 @@
 
 # Evidentia roadmap
 
-**Last updated: v0.10.11 (planning, June 2026).**
+**Last updated: v0.10.12 (planning, June 2026).**
 
 This roadmap synthesizes community feedback with the architecture plan
 at the project root. Versions v0.3.0 through v0.7.16 + v0.8.0-v0.8.7
-+ v0.9.0-v0.9.9 + v0.10.0-v0.10.10 have shipped; v0.10.11 is the current
-dev cycle (public demo completion + a signed Control↔Threat traceability
-matrix + the v0.10.10 follow-on hygiene, before the v0.11
-federal-compliance theme). **v0.9.0 opened the
++ v0.9.0-v0.9.9 + v0.10.0-v0.10.11 have shipped; v0.10.12 is the current
+dev cycle (the full CLI↔GUI parity build-out + the OMB M-25-21
+AI-governance migration, before the v0.11 federal-compliance theme). **v0.9.0 opened the
 v0.9.x "federal compliance" line** with POA&M + CONMON read-only
 library; v0.9.1 landed the Polycentric Labs org migration; v0.9.2
 added the CONMON REST router + federal corpus + LLM rater + federal
@@ -77,14 +76,15 @@ leads with the CLI.
 - **Clickable demo (planned):** an in-browser terminal (Killercoda / Instruqt-style) running
   the *real* `evidentia` CLI in an ephemeral sandbox. The user drives the actual tool;
   Evidentia hosts no state. Best fit for a CLI / library-shaped tool.
-- **Local writable GUI demo (deferred until CLI<->GUI parity):** a one-command
+- **Local writable GUI demo (pending a store-seeder):** a one-command
   `docker compose -f docker-compose.demo.yml up` with a seeded store + mock collectors.
-  Deferred until the web console reaches CLI parity (it currently surfaces a subset of the
-  CLI); requires a store-seeder.
+  The web console now surfaces ~98% of coverable CLI leaves; this is gated only on a
+  store-seeder.
 - **Not planned:** a public, hosted, *stateful* backend demo. A credentialed GRC backend
   exposed publicly is a real security surface (SSRF / secret exfiltration / prompt-injection
   via collected evidence — the class the `--block-private-ips` hardening addresses). A durable
-  hosted experience is reserved for a future managed / commercial edition.
+  hosted experience is out of scope for the OSS project — it would mean operating a
+  credentialed, multi-tenant backend.
 
 Validated via a structured research pass (multi-model fleet + a primary-source survey of
 comparable tools + a 3-way adversarial validation).
@@ -1937,7 +1937,9 @@ Patch (0.10.10 → 0.10.11). Per-cycle detail: [`v0.10.11-plan.md`](https://gith
 
 ### v0.10.12 — Full CLI↔GUI parity build-out — PLANNED (dedicated session)
 
-A single, heavily-planned, subagent-driven, multi-step-verified push to bring the web console to (near-)full CLI parity in one sitting (the v0.10.7 GUI-rebuild / wiki-population playbook). **Planning deliverable: a comprehensive surface × tier matrix** — for every capability, decide its presence on each surface (**CLI** / self-hosted **GUI** / hosted **web app**) and its open-source-vs-commercial scope, and adopt a standing rule that every *new* feature gets an explicit surface + scope decision. (The detailed tier breakdown is a private planning artifact, not this public roadmap.) The planning pass reconciles the prior surface/tier research via project-file synthesis + dedicated `polycentric-labcoat` research fleets. (Keeps v0.11 reserved for the federal theme below.)
+A single, heavily-planned, subagent-driven, multi-step-verified push to bring the web console to (near-)full CLI parity in one sitting (the v0.10.7 GUI-rebuild / wiki-population playbook). **Planning deliverable: a comprehensive surface × tier matrix** — for every capability, decide its presence and scope on each surface (**CLI** / self-hosted **GUI** / hosted **web app**), and adopt a standing rule that every *new* feature gets an explicit surface decision. (The detailed breakdown is a private planning artifact, not this public roadmap.) The planning pass reconciles the prior surface/tier research via project-file synthesis + dedicated `polycentric-labcoat` research fleets. (Keeps v0.11 reserved for the federal theme below.) The cycle **closes with a docs/ curation + CHANGELOG trim** once the console is at parity — archive the accumulated per-cycle plan + security-review docs and tighten the CHANGELOG (housekeeping, run last).
+
+Also folded in (additive, backward-compatible): the AI-governance module **migrates from the rescinded OMB M-24-10 to the M-25-21 "high-impact AI" model**. M-24-10 (2024-03-28) was rescinded 2025-04-03 by M-25-21, which collapses the old rights-impacting / safety-impacting split into one **high-impact AI** category across six bases (civil rights/liberties/privacy, access to essential services, critical government resources, health & safety, critical infrastructure, strategic assets). New `evidentia_core.ai_governance.omb_m_25_21` module (`HighImpactDetermination` + `HighImpactBasis` enums + `OMBHighImpactAssessment` model + `triggers_minimum_practices()` + `crosswalk_from_legacy()`), `evidentia ai-gov set-high-impact` CLI verb, `POST /api/ai-gov/systems/{system_id}/set-high-impact` REST route, `AI_SYSTEM_HIGH_IMPACT_CLASSIFIED` audit event, and an additive `omb_high_impact` registry field. The legacy M-24-10 module + `OMBImpactCategory` + `set-omb-impact` CLI/REST verb + `omb_impact` field remain DEPRECATED-but-functional (no behaviour change). The seven M-25-21 minimum risk-management practices are DOCUMENTED this cycle; structured per-practice tracking is deferred to v0.11 (see below).
 
 ### v0.11 — Federal-compliance theme + AI governance — PLANNED (post-deep-dive)
 
@@ -1980,6 +1982,15 @@ detailed integration plan" §v0.11. Substantive minor (~6-8 weeks):
   AI Act Annex III + ISO 42001 Clauses 4-10 + Annex A controls
   (zero public OSS equivalent); (Phase 4) Council of Europe AI
   Convention (CETS 225) Tier-C stub.
+- **OMB M-25-21 full minimum-practice tracking** — structured
+  per-practice status for the seven M-25-21 minimum risk-management
+  practices (pre-deployment testing, AI impact assessment, ongoing
+  monitoring, human training, human oversight, remedies & appeals,
+  public feedback) as an extension of `OMBHighImpactAssessment`
+  (the v0.10.12 module DOCUMENTS the seven practices; v0.11 wires
+  structured per-practice tracking). Plus an **M-25-22 procurement-
+  lifecycle surface** (M-25-22 replaced M-24-18 on 2025-04-03;
+  Evidentia models no procurement surface today).
 - **`evidentia vex publish --rekor`** — Sigstore Rekor attestation
   via `cosign attest --type openvex`. Closes OSPS-VM-04 maturity-3
   control + CISA SbD Goal 6 alignment.
@@ -2030,7 +2041,7 @@ The medical-device-security direction the v0.10.10 FDA Section 524B catalogs ope
 | **Compliance-as-code QMS artifact generator** — per-control checklists, runbooks, role-based tasks, evidence-collection-readiness dashboard; signed, git-native artifacts that *feed* an existing eQMS (explicitly not an eQMS of record) | v0.11 | low-med | either | The quick early win; reuses the existing LLM explain/risk pipeline + POA&M/CONMON. Compliance-as-code delivery (git-native, signed, air-gap) is the differentiator vs medtech eQMS incumbents. |
 | **SW96/14971 + 800-30 likelihood × patient-harm risk register** — 800-30 threat-source/predisposing-condition templates → likelihood × *patient-harm* severity (per ANSI/AAMI SW96 on ISO 14971), signed OSCAL; reuse the existing Monte-Carlo only for exploitability uncertainty | v0.12 | med | either | Do **not** dollarize patient harm (FAIR annualized-loss is methodologically wrong for clinical risk); the standards-anchored harm axis wired into signed evidence is the ownable angle. |
 | **OSCAL-native continuous-compliance evidence** — lifecycle-tagged (premarket/postmarket), CI-byproduct, auto Assessment-Results + POA&M, Sigstore-signed; adopt the arXiv 2604.13767 AI-lifecycle OSCAL property extensions | v0.12 | med-high | either | Rides the OSCAL Foundation formation + RegScale OSCAL-Hub donation; "evidence as a signed byproduct of CI, traceable to the risk register." Aligns with the v0.11 federal theme. |
-| **AI-BOM for AI-enabled SaMD, eval-harness-backed** — SPDX 3.0 AI / CycloneDX ML-BOM whose model-eval claims are backed by Evidentia's signed eval-harness output; the **SBOM + CBOM + TM-BOM + AIBOM single signed evidence graph** | v1.1+ | med-high | commercial | NOVEL fit: almost no GRC tool ties an AIBOM to a device submission, and none surfaced that backs AIBOM eval claims with signed eval output. The convergence graph is the marquee. |
+| **AI-BOM for AI-enabled SaMD, eval-harness-backed** — SPDX 3.0 AI / CycloneDX ML-BOM whose model-eval claims are backed by Evidentia's signed eval-harness output; the **SBOM + CBOM + TM-BOM + AIBOM single signed evidence graph** | v1.1+ | med-high | either | NOVEL fit: almost no GRC tool ties an AIBOM to a device submission, and none surfaced that backs AIBOM eval claims with signed eval output. The convergence graph is the marquee. |
 
 **Honesty flags (from the research pass — keep these visible):** the "no OSS does the integrated 524B pack" positioning rests on *"none found"*, not *"none exists"* — a strong-but-unproven moat. An **AIBOM is not a codified 524B requirement** (forward-looking best practice only — SPDX 3.0 / AI RMF / PCCP-aligned). **Deep-binary cryptographic discovery is an open problem** — ingest declared/SBOM-derived CBOMs, never claim binary extraction. There is **no public labeled premarket-cyber-deficiency dataset** for ML. A "ggDSI" platform seen in one search summary is **unconfirmed** — do not cite. Effort/tier figures are planning-grade inferences, not commitments.
 
@@ -2070,9 +2081,8 @@ frozen). Acceptance gates include: domain-expert walk-through
 completed, 1+ external operator validation, API stability docs
 published, deprecation calendar, OpenSSF Gold tier (if achievable),
 cryptographic CIMD signatures, and pre-release-review PROCEED-CLEAN.
-Commercial packages (evidentia-pro, evidentia-enterprise,
-evidentia-federal) launch post-v1.0 as separate PyPI packages with
-proprietary licenses.
+Post-v1.0 packaging and distribution direction is tracked outside this
+public roadmap.
 
 ## v0.7.0+ — Quality signals, more integrations, UI polish
 

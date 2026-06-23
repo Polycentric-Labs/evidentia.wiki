@@ -25,15 +25,23 @@ path.
   needs a provider API key in its environment (for example `ANTHROPIC_API_KEY`).
   Keys are read from the environment only — the browser never sees a key value.
   The screen shows a banner if no provider is configured, and the
-  [Settings](Serve-The-Web-Ui#step-2--open-the-ui) screen lists the live
+  [Settings](Serve-The-Web-Ui#step-2-open-the-ui) screen lists the live
   provider status. Air-gapped operators who run a local model endpoint can point
   the provider config at it; a control with no reachable model surfaces the
   failure inline rather than hanging.
 
 You can confirm a provider is wired up from a second terminal:
 
+**Bash / Linux / macOS**
+
 ```bash
 curl -s http://127.0.0.1:8000/api/llm-status
+```
+
+**PowerShell (Windows)**
+
+```powershell
+curl.exe -s http://127.0.0.1:8000/api/llm-status
 ```
 
 The response reports each provider's `configured` boolean and the active model —
@@ -52,7 +60,7 @@ Click exactly one framework chip. Each chip shows its redistribution tier as
 control in one framework at a time, so the picker is single-choice.
 
 If you are not sure which frameworks are registered, the
-[Frameworks browser](Serve-The-Web-Ui#step-2--open-the-ui) (`/frameworks`)
+[Frameworks browser](Serve-The-Web-Ui#step-2-open-the-ui) (`/frameworks`)
 lists them all and lets you drill into any catalog.
 
 ## Step 3 — Enter a control id

@@ -15,18 +15,24 @@
   - [Emit Cyclonedx VEX](Emit-Cyclonedx-VEX)
   - [Emit OCSF Detection](Emit-OCSF-Detection)
   - [Emit SARIF](Emit-SARIF)
+  - [Emit Traceability Matrix](Emit-Traceability-Matrix)
   - [Explain Controls](Explain-Controls)
   - [Generate And Quantify Risk](Generate-And-Quantify-Risk)
   - [Governance Metrics And Workflows](Governance-Metrics-And-Workflows)
   - [Ingest OCSF](Ingest-OCSF)
+  - [Manage Catalogs](Manage-Catalogs)
   - [Manage Model Risk](Manage-Model-Risk)
   - [Manage POAM](Manage-POAM)
+  - [Manage Retention](Manage-Retention)
   - [Manage Third Party Risk](Manage-Third-Party-Risk)
   - [MCP Client Setup](MCP-Client-Setup)
   - [OSPS Self Assessment](OSPS-Self-Assessment)
+  - [Push To Integrations](Push-To-Integrations)
+  - [Run Collectors](Run-Collectors)
   - [Run Gap Analysis](Run-Gap-Analysis)
   - [Serve The Web Ui](Serve-The-Web-Ui)
   - [Sign And Verify Evidence](Sign-And-Verify-Evidence)
+  - [Track Evidence Lineage](Track-Evidence-Lineage)
 
 - **[Concepts](Concepts)**
   - [Architecture](Architecture)
@@ -36,6 +42,7 @@
   - [Evidence Integrity](Evidence-Integrity)
   - [Frozen Surfaces And Stability](Frozen-Surfaces-And-Stability)
   - [RBAC And Multi Tenancy](RBAC-And-Multi-Tenancy)
+  - [Web Console Security](Web-Console-Security)
 
 - **[Reference](Reference)**
   - [Catalogs](Catalogs)

@@ -23,7 +23,7 @@ sourced from the Pydantic models, with example files from `evidentia init`.
   - [`evidentia-eval`](API-Evidentia-Eval)
   - [`evidentia-integrations`](API-Evidentia-Integrations)
 
-- **[MCP tools](MCP-Tools)** — the MCP tools + signatures + behavior, parsed from the server's `@server.tool()` functions, with the append-only versioning rule per [`docs/api-stability.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/docs/api-stability.md) (NORMATIVE).
+- **[MCP tools](MCP-Tools)** — the MCP tools + signatures + behavior, parsed from the server's `@server.tool()` functions, with the append-only versioning rule per [`api-stability.md`](API-Stability) (NORMATIVE).
 
 - **[Configuration](Configuration)** — the `evidentia.yaml` schema + every `EVIDENTIA_*` environment variable + the LLM provider keys.
 
