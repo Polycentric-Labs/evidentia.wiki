@@ -14,6 +14,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Cryptography-native air-gap signing via DSSE/in-toto** — a binary-free,
+  network-free signing path that works inside distroless and minimal-base
+  containers (`evidentia_core.oscal.keysign`). Operators pass a PEM/PKCS#8
+  Ed25519 or RSA private key via `--sign-with-key` on `evidentia gap analyze`
+  and `evidentia traceability emit`; Evidentia writes a `.dsse.json` sidecar
+  (DSSE envelope carrying an in-toto Statement v1, signed with Ed25519 or
+  RSA-PSS-SHA-256). Verify with `evidentia oscal verify <artifact>
+  --verify-key <pubkey.pem> --require-signature` (fail-closed; pinned key
+  required). Encrypted private keys are supported via the
+  `EVIDENTIA_SIGNING_KEY_PASSPHRASE` env var (never a CLI flag). The API and
+  MCP surfaces accept the signed artifacts for verification; the UI console
+  verifies and emits unsigned (artifact signing remains an air-gap CLI
+  operation). This path is the recommended signing method for air-gapped
+  deployments and distroless containers where the `gpg` binary is absent.
 - **`docs/engineering-practices.md`** — a public account of the engineering safeguard stack (PR-flow + merge queue, atomic releases, SLSA provenance + cosign + SBOM + OIDC publishing, continuous fuzzing + Scorecard + CodeQL, verified docs) and the candid failure classes that shaped each safeguard.
 - **Security posture documents.** `docs/SECURE-BY-DESIGN-PLEDGE.md` (voluntary alignment with the CISA Secure by Design Pledge's seven goals), `docs/slsa-source-track.md` (an honest SLSA v1.2 Source Track self-assessment — the L3 technical controls are enforced and verifiable, the L4 two-party-review gap disclosed), `docs/runbooks/ghsa-cve-issuance.md` and `docs/runbooks/release-rollback.md` (maintainer runbooks for GHSA + CVE issuance via GitHub-as-CNA and for release rollback/yank per PEP 592), and a root `security-insights.yml` (OpenSSF Security Insights v2.2.0 manifest). All linked from `SECURITY.md`.
 
@@ -23,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Atomic release.** `release.yml` builds and validates all artifacts — wheels, SBOM, and the container image (built from the locally-built wheels, not the package index) — *before* the irreversible PyPI publish, then pushes the byte-identical validated image. This closes the post-publish container-build-failure class (the v0.10.12 packages-only release) and the index-propagation race. The Dockerfile is now multi-stage with an `INSTALL_SOURCE` build argument; the operator default (install from PyPI) is unchanged.
 - **The container smoke test is now a required check.** Restructured to run on every pull request with a relevance early-exit, so it reports success on changes that do not touch the container while still building whenever the Dockerfile or its inputs change — which is what lets it be required without blocking unrelated PRs.
 - **Required-check concurrency.** The four required-check workflows (`test`, `consistency`, `container-build`, `secret-scan`) now cancel in-progress runs only on `pull_request` events; `push:[main]` and `merge_group` runs always run to a green conclusion, so every `main` commit earns its own completed required check (no spurious cancelled runs on rapid back-to-back merges).
+- **Post-publish container rescan gates on *fixable* advisories.** The scheduled rescan of the published container image (`post-publish-rescan.yml`) no longer goes permanently red on day-N base-OS CVEs that have no upstream fix — the chronically-red-gate failure class the doctrine forbids (an osv-scanner dispatch on the published image reports 81 advisories, only 4 fixable). `osv-scanner` has no native fixable gate and exits non-zero on any advisory, so the job now captures the scan as JSON and a committed, unit-tested policy step (`scripts/check_osv_fixable.py`) fails **only** when a detected advisory has an applicable fix for the *detected package* — matched on the package's own ecosystem and name (exact down to the Debian release suffix), so a fix in an unrelated release that merely shares the CVE does not count (matching any shared-CVE affected entry would instead flag 110 of the 248 raw vulnerability records, not 4). Unfixable base-OS CVEs are notify-only, rendered in full to the run job-summary; the scan step fails *closed* on any osv-scanner exit code other than 0/1 (so a partial or errored scan that writes an empty result cannot be mistaken for a clean image), and a missing or malformed report is rejected too. The gate is expected to fire on the current published image until its 4 fixable advisories are cleared by a rebuild. The JSON schema and the fixable determination were verified empirically against real `osv-scanner` v2.3.8 output on the published image and captured as a committed regression fixture. The PyPI-closure rescan job is unchanged. Doctrine in `docs/engineering-practices.md`; a companion minimal-base-image migration that shrinks the OS-CVE surface itself is tracked as an engineering follow-up.
 
 ### Fixed
 
