@@ -4,7 +4,7 @@ The compliance-tool differentiator section. What catalogs Evidentia ships, what 
 
 ## Pages in this section
 
-- **[Catalog inventory](Catalog-Inventory)** — 92 framework catalogs by region/standard family + version pin + last-update date + maintainer.
+- **[Catalog inventory](Catalog-Inventory)** — 96 framework catalogs by region/standard family + version pin + last-update date + maintainer.
 
 - **[Framework conformance](Framework-Conformance)** — standards Evidentia ITSELF conforms to (OSPS Baseline, NIST 800-53 self-assessment, OpenSSF Best Practices Silver, etc.).
 
