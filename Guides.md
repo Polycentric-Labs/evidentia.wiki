@@ -38,7 +38,7 @@ Task-oriented how-tos. Each page solves a specific operational need.
 
 - **[OSPS self-assessment](OSPS-Self-Assessment)** — walk through [`OSPS-CONFORMANCE.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/OSPS-CONFORMANCE.md) + the `verify-osps-conformance.yml` CI gate; how to fork the pattern for your own project.
 
-- **[MCP client setup](MCP-Client-Setup)** — run the Evidentia MCP server and wire its 13 tools into Claude Desktop / Claude Code (`mcp`).
+- **[MCP client setup](MCP-Client-Setup)** — run the Evidentia MCP server and wire its 14 tools into Claude Desktop / Claude Code (`mcp`).
 
 - **[Serve the web UI](Serve-The-Web-Ui)** — launch the local browser UI for gap analysis + the 8-format gap-export control (`evidentia serve`).
 
