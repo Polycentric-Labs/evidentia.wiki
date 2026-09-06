@@ -176,8 +176,8 @@ the SIEM-ingest path.
 - **Run the full gap workflow**: [Guides → Run a gap analysis](Run-Gap-Analysis).
 - **Try a cloud collector**: `evidentia collect aws` pulls AWS Config + Security
   Hub findings; see the [CLI reference](CLI) for the full
-  collector matrix (Okta, SQL, Snowflake, Databricks, Vanta, Drata, BitSight,
-  SecurityScorecard).
+  collector matrix (Okta, Google Workspace, SQL, Snowflake, Databricks, Vanta,
+  Drata, BitSight, SecurityScorecard).
 - **Self-assess this repo's open-source posture**: [Guides → OSPS self-assessment](OSPS-Self-Assessment)
   uses the GitHub collector's OSPS Baseline helpers.
 
