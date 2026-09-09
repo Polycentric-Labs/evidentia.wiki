@@ -53,6 +53,7 @@
   - [MCP Tools](MCP-Tools)
 
 - **[Compliance](Compliance)**
+  - [Catalog Currency](Catalog-Currency)
   - [Catalog Inventory](Catalog-Inventory)
   - [Contributing A Catalog](Contributing-A-Catalog)
   - [Crosswalk Index](Crosswalk-Index)
