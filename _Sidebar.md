@@ -28,6 +28,7 @@
   - [MCP Client Setup](MCP-Client-Setup)
   - [OSPS Self Assessment](OSPS-Self-Assessment)
   - [Push To Integrations](Push-To-Integrations)
+  - [Release Cadence](Release-Cadence)
   - [Run Collectors](Run-Collectors)
   - [Run Gap Analysis](Run-Gap-Analysis)
   - [Serve The Web Ui](Serve-The-Web-Ui)
