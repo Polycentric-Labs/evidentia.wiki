@@ -16,7 +16,7 @@ Project meta: roadmap, changelog, API stability, versioning, governance, securit
 
 - **[Governance](Governance)** — mirror of [`GOVERNANCE.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/GOVERNANCE.md).
 
-- **[Security](Security)** — mirror of [`SECURITY.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/SECURITY.md).
+- **[Security](Security)** — mirror of [`SECURITY.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/.github/SECURITY.md).
 
 - **[Contributing](Contributing)** — mirror of [`CONTRIBUTING.md`](https://github.com/Polycentric-Labs/evidentia/blob/main/CONTRIBUTING.md).
 
